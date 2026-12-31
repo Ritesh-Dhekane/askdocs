@@ -2,7 +2,7 @@
 
 Put PDFs (or `.txt` / `.md` files) in, ask a question, and get the matching passages quoted with the file name and page number. Open the page to check it yourself.
 
-This is **extractive search**, not an AI assistant. It matches words, ranks passages and quotes them. It does not understand, summarise or write answers. When too little of your question appears in any passage, it says **"Not found in these documents."**
+This is **extractive search**. It matches words, ranks passages and quotes them. It does not understand, summarise or write answers. When too little of your question appears in any passage, it says **"Not found in these documents."**
 
 Everything runs on your computer: no account, no API key, no network calls.
 
