@@ -65,7 +65,7 @@ def main(argv: list[str] | None = None) -> int:
 
     embedder = None
     hint = ""
-    if args.command in ("add", "ask", "serve", "mcp"):
+    if args.command in ("add", "ask", "serve", "mcp") and not getattr(args, "words_only", False):
         try:
             embedder = load(folder)
         except NotInstalled:
@@ -74,8 +74,11 @@ def main(argv: list[str] | None = None) -> int:
             hint = str(error)
     store = Store(args.data_dir, embedder)
     if args.command == "mcp":
-        from askdocs.mcp_server import run
-
+        try:
+            from askdocs.mcp_server import run
+        except ImportError:
+            print('error: the MCP server is not installed. Run: pip install "askdocs[mcp]"', file=sys.stderr)
+            return 1
         run(store)
         return 0
 
