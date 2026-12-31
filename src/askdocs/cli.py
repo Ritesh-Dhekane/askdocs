@@ -4,7 +4,7 @@ import webbrowser
 from pathlib import Path
 
 from askdocs.extract import MAX_BYTES, DocumentError
-from askdocs.search import search
+from askdocs.semantic import Embedder, ModelError, NotInstalled, download, load, model_dir
 from askdocs.server import make_server
 from askdocs.store import Store, default_data_dir
 
@@ -23,8 +23,14 @@ def _parser() -> argparse.ArgumentParser:
     commands.add_parser("add", help="index files").add_argument("files", nargs="+", type=Path)
     ask = commands.add_parser("ask", help="find passages that answer a question")
     ask.add_argument("question", nargs="+")
+    ask.add_argument("--words-only", action="store_true", help="match words only, as before")
+    commands.add_parser(
+        "download-model",
+        help="fetch the model for search by meaning (about 90 MB, the only network use) and index with it",
+    )
     commands.add_parser("list", help="show indexed documents")
     commands.add_parser("remove", help="forget a document").add_argument("name")
+    commands.add_parser("mcp", help="serve search to an MCP client over stdio (read-only)")
     serve = commands.add_parser("serve", help="open the web page on this computer only")
     serve.add_argument("--port", type=int, default=8765)
     serve.add_argument("--open", action="store_true", help="open it in the browser")
@@ -36,7 +42,42 @@ def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(errors="replace")  # legacy Windows code pages
-    store = Store(args.data_dir)
+    folder = model_dir(args.data_dir)
+
+    if args.command == "download-model":
+        try:
+            load(folder)
+        except NotInstalled as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 1
+        except ModelError:
+            pass  # not downloaded yet, which is why we are here
+        try:
+            download(folder)
+            embedder: Embedder | None = load(folder)
+        except ModelError as error:
+            print(f"error: {_clean(str(error))}", file=sys.stderr)
+            return 1
+        store = Store(args.data_dir, embedder)
+        built = store.build_vectors()
+        print(f"model ready. {built} passages indexed by meaning.")
+        return 0
+
+    embedder = None
+    hint = ""
+    if args.command in ("add", "ask", "serve", "mcp"):
+        try:
+            embedder = load(folder)
+        except NotInstalled:
+            pass  # same as before: words only, nothing to say
+        except ModelError as error:
+            hint = str(error)
+    store = Store(args.data_dir, embedder)
+    if args.command == "mcp":
+        from askdocs.mcp_server import run
+
+        run(store)
+        return 0
 
     if args.command == "add":
         failed = False
@@ -58,7 +99,11 @@ def main(argv: list[str] | None = None) -> int:
         if not documents:
             print("No documents yet. Add one with: askdocs add file.pdf")
             return 1
-        hits = search(store.passages(), " ".join(args.question))
+        hits, mode = store.find(" ".join(args.question), words_only=args.words_only)
+        if embedder and mode == "words only" and not args.words_only:
+            hint = "Some passages have no meaning vectors yet. Run: askdocs download-model"
+        if hint and not args.words_only:
+            print(f"note: searching words only. {hint}", file=sys.stderr)
         if not hits:
             print(NOT_FOUND)
             return 2

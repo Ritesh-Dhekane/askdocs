@@ -13,6 +13,8 @@ requires-python = ">=3.11"
 dependencies = ["pypdf>=5.0"]
 
 [project.optional-dependencies]
+semantic = ["onnxruntime>=1.18", "tokenizers>=0.20,<1", "numpy>=1.26"]
+mcp = ["mcp>=2,<3"]
 dev = ["pytest>=8", "mypy>=1.10"]
 
 [project.scripts]
@@ -31,3 +33,7 @@ pythonpath = ["scripts"]
 [tool.mypy]
 strict = true
 files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["onnxruntime", "tokenizers"]
+ignore_missing_imports = true
