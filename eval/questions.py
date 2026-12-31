@@ -1,4 +1,9 @@
-"""(question, document, page). document None means the samples do not answer it."""
+"""(question, document, page). document None means the samples do not answer it.
+
+QUESTIONS is the tuning set: the thresholds were set on it. HELDOUT was written before any
+meaning search existed and is scored only after the thresholds are fixed. Never edit HELDOUT
+after seeing results.
+"""
 
 H, M, L = "quillfeather-handbook.pdf", "bt40-mixer-manual.pdf", "marrowgate-lease.pdf"
 
@@ -40,4 +45,32 @@ QUESTIONS: list[tuple[str, str | None, int]] = [
     ("What is the boiling point of nitrogen?", None, 0),
     ("How many sick days can I carry over?", None, 0),
     ("Does the warranty cover accidental water damage?", None, 0),
+]
+
+HELDOUT: list[tuple[str, str | None, int]] = [
+    ("How much notice can I give during the trial period?", H, 1),
+    ("How many days a week can I work remotely?", H, 3),
+    ("Is there money for a chair for my home office?", H, 3),
+    ("Do I get paid for leftover holiday when I leave?", H, 5),
+    ("How are expense claims reimbursed?", H, 4),
+    ("Do I need approval before booking a flight?", H, 4),
+    ("What happens if someone harasses a colleague?", H, 5),
+    ("How long must the mixer rest between batches?", M, 3),
+    ("What should I do when the machine shows E3?", M, 5),
+    ("What grease goes on the bowl drive gear?", M, 4),
+    ("Who may operate the machine?", M, 2),
+    ("What is the volume of the bowl?", M, 1),
+    ("When does the lease start?", L, 1),
+    ("Can I smoke on the balcony?", L, 3),
+    ("Who fixes a leaking pipe inside the wall?", L, 4),
+    ("Can I rent the flat to someone else?", L, 3),
+    ("How soon do I get my deposit back?", L, 2),
+    # Not answered anywhere in the samples.
+    ("Is the office closed on public holidays?", None, 0),
+    ("What is the salary band for a junior analyst?", None, 0),
+    ("Which flour brand should I use in the mixer?", None, 0),
+    ("Does the mixer come with a spare bowl?", None, 0),
+    ("Can the tenant install a satellite dish?", None, 0),
+    ("Is the deposit kept in an interest-bearing account?", None, 0),
+    ("How loud is the mixer in decibels?", None, 0),
 ]
