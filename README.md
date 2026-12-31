@@ -104,10 +104,10 @@ Where it is worse or still wrong:
 
 - On the held-out set meaning search ranked a page lower than words did once: for "Who may operate the machine?" words put the right page first, and words and meaning put it second.
 - Some questions are refused by both modes although the answer is there. "What should I do when the machine shows E3?" has the exact code "E3", but the question's other words (machine, shows) are not in the passage and the meaning is not close enough. "Who fixes a leaking pipe inside the wall?" and "Can I rent the flat to someone else?" (the lease says "subletting") are refused too. On the tuning set "When do I need a doctor's note?" is still refused as well.
-- "How much notice can I give during the trial period?" gets the wrong page in both modes: the lease's termination notice outranks the handbook's probation sentence.
+- "How much notice can I give during the trial period?" gets the wrong page in both modes. Words mode returns only the lease's notice clause. Words and meaning returns the handbook's resignation page first and the lease second, and never the probation page.
 - The threshold is a trade-off. Below 0.50 more right pages are found and more unanswerable questions get a passage (7 of 10 refused at 0.40). askdocs keeps 0.50 because a wrong passage presented as an answer is worse than "not found".
 - The same author wrote both question sets and the documents, the documents are short, and 17 answerable held-out questions are few: one question moves the held-out figure by about six points. Treat the numbers as a rough guide, not a promise for your documents.
-- On the author's computer one `askdocs ask` took about 3.2 seconds with the model and about 1.1 seconds with `--words-only`, because the model is loaded and its files are checked on every call.
+- On the author's computer one `askdocs ask` took about 3 seconds with the model and about 1 second with `--words-only`, because the model is loaded and its files are checked on every call.
 
 ## MCP server
 
