@@ -1,0 +1,43 @@
+"""(question, document, page). document None means the samples do not answer it."""
+
+H, M, L = "quillfeather-handbook.pdf", "bt40-mixer-manual.pdf", "marrowgate-lease.pdf"
+
+QUESTIONS: list[tuple[str, str | None, int]] = [
+    ("How many vacation days do staff get each year?", H, 2),
+    ("Can I take unused holiday into next year?", H, 2),
+    ("When do I need a doctor's note?", H, 2),
+    ("How long is maternity leave?", H, 2),
+    ("What are the core hours?", H, 1),
+    ("How long is probation?", H, 1),
+    ("Which day must everyone come to the office?", H, 3),
+    ("What should I do if my laptop is stolen?", H, 3),
+    ("What is the daily limit for food on work trips?", H, 4),
+    ("Deadline for submitting expenses?", H, 4),
+    ("What notice do I give when I resign?", H, 5),
+    ("How much dough can the mixer handle?", M, 1),
+    ("What power supply does the motor need?", M, 1),
+    ("In what order should ingredients go in?", M, 3),
+    ("How often should the belt tension be checked?", M, 4),
+    ("What does error E3 mean?", M, 5),
+    ("The motor will not start. What should I check?", M, 5),
+    ("Are drive belts covered by the warranty?", M, 5),
+    ("Can I wash the mixer with a hose?", M, 4),
+    ("When is the rent due?", L, 2),
+    ("How big is the security deposit?", L, 2),
+    ("What happens if I pay rent late?", L, 2),
+    ("Am I allowed to have a pet?", L, 3),
+    ("Who pays the electricity bill?", L, 3),
+    ("How much notice is needed to end the lease?", L, 4),
+    ("Can the landlord enter the flat without warning?", L, 4),
+    # Not answered anywhere in the samples.
+    ("What is the dress code?", None, 0),
+    ("Does the company offer a pension plan?", None, 0),
+    ("How do I book a meeting room?", None, 0),
+    ("What is the price of the mixer?", None, 0),
+    ("Can the BT-40 knead frozen butter?", None, 0),
+    ("Is there a parking space for the tenant?", None, 0),
+    ("Who is responsible for pest control?", None, 0),
+    ("What is the boiling point of nitrogen?", None, 0),
+    ("How many sick days can I carry over?", None, 0),
+    ("Does the warranty cover accidental water damage?", None, 0),
+]
