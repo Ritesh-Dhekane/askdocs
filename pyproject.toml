@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "askdocs"
+version = "0.1.0"
+description = "Search your own PDFs offline and get quoted passages with file and page."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Ritesh Dhekane" }]
+requires-python = ">=3.11"
+dependencies = ["pypdf>=5.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy>=1.10"]
+
+[project.scripts]
+askdocs = "askdocs.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+askdocs = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]
+
+[tool.mypy]
+strict = true
+files = ["src"]

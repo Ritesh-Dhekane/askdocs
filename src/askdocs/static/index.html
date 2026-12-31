@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>askdocs: search your own documents</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>askdocs</h1>
+    <p>Finds and quotes passages from your files. It searches words; it does not interpret them. Nothing leaves this computer.</p>
+  </header>
+  <div class="layout">
+    <section class="shelf" aria-labelledby="shelf-title">
+      <h2 id="shelf-title">Your shelf</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="files" accept=".pdf,.txt,.md" multiple class="visually-hidden">
+        <strong>Add documents</strong>
+        <span>Choose or drop PDF, TXT or MD, up to 25 MB each</span>
+      </label>
+      <p id="upload-status" class="note" role="status"></p>
+      <ul id="documents"></ul>
+    </section>
+    <main>
+      <form id="ask" role="search">
+        <label for="question">Ask your documents</label>
+        <div class="row">
+          <input type="search" id="question" autocomplete="off" required maxlength="500" placeholder="e.g. How big is the deposit?">
+          <button id="go">Find</button>
+        </div>
+      </form>
+      <p id="status" class="note" role="status"></p>
+      <div id="results"></div>
+    </main>
+  </div>
+</body>
+</html>
