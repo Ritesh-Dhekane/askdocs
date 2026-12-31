@@ -1,6 +1,6 @@
 # askdocs
 
-Put PDFs (or `.txt` / `.md` files) in, ask a question, and get the matching passages quoted with the file name and page number. Open the page to check it yourself.
+Put PDFs (or `.txt` / `.md` files) in, ask a question, and get the matching passages quoted with the file name and page number. Open the page to check it yourself. It is for anyone searching their own documents, and runs on your computer from the command line or a local web page.
 
 This is **extractive search**. It matches words, ranks passages and quotes them. It does not understand, summarise or write answers. When too little of your question appears in any passage, it says **"Not found in these documents."**
 
@@ -93,3 +93,5 @@ python scripts/make_samples.py    # writes the sample PDFs to eval/samples/
 ## License
 
 MIT
+
+Author: [Ritesh Dhekane](https://ritesh-dhekane.github.io/)

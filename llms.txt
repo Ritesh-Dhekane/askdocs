@@ -1,0 +1,19 @@
+# askdocs
+
+> Offline search over your own PDF, text and Markdown files that quotes passages with file name and page number.
+
+askdocs is for anyone searching their own documents. It is extractive search: it matches words and quotes passages, and does not write answers. It runs on your computer from the command line or a local web page, with no account, API key or network calls. It needs Python 3.11 or newer. MIT licensed. Built by Ritesh Dhekane.
+
+## Docs
+
+- [README](https://github.com/Ritesh-Dhekane/askdocs/blob/main/README.md): full documentation
+- [Install](https://github.com/Ritesh-Dhekane/askdocs/blob/main/README.md#install): clone the repo and pip install
+- [Usage](https://github.com/Ritesh-Dhekane/askdocs/blob/main/README.md#use): add files, ask questions, open the web page
+
+## Source
+
+- [Repository](https://github.com/Ritesh-Dhekane/askdocs): source code
+
+## Author
+
+- [Ritesh Dhekane](https://ritesh-dhekane.github.io/): full-stack developer in Pune, built this project
