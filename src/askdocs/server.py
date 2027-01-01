@@ -9,7 +9,6 @@ from typing import Any
 from urllib.parse import unquote, urlsplit
 
 from askdocs.extract import MAX_BYTES, DocumentError
-from askdocs.search import search
 from askdocs.store import Store
 
 STATIC = {
@@ -137,7 +136,7 @@ class Handler(BaseHTTPRequestHandler):
                             {"text": s, "hit": i in h.highlight} for i, s in enumerate(h.passage.sentences)
                         ],
                     }
-                    for h in search(store.passages(), question)
+                    for h in store.find(question)[0]
                 ]
             )
         else:
